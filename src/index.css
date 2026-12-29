@@ -1,0 +1,199 @@
+/* The colors, light first. Everything below uses these names. */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #111111;
+  --line: #c4c4c4;
+}
+
+/* Used when the computer or phone is set to dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15161a;
+    --ink: #f1eee6;
+    --line: #52545c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  /* Centers the calculator on the page. */
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* React puts the page inside this div. */
+#root {
+  width: 100%;
+}
+
+/* Three columns: the old side, the arrow and the new side. */
+main {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px 24px;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 32px;
+  text-align: center;
+}
+
+section {
+  display: grid;
+  gap: 16px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: normal;
+  font-style: italic;
+  text-align: center;
+}
+
+.arrow {
+  font-size: 44px;
+  line-height: 1;
+}
+
+/* A metronome marking: quarter note = 240. */
+.tempo-mark,
+.tempo-hint {
+  margin: 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo-mark {
+  gap: 0.2em;
+  font-size: 52px;
+  line-height: 1;
+}
+
+.tempo-hint {
+  font-size: 20px;
+}
+
+.tempo-mark input {
+  width: 2.2em;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* Hides the small up and down arrows. */
+  appearance: textfield;
+}
+
+.tempo-mark input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+/* The note pictures take the color of the text around them. */
+.notes {
+  height: 46px;
+  fill: currentColor;
+  font: italic bold 17px 'Times New Roman', Times, serif;
+}
+
+.tempo-mark .notes {
+  height: 62px;
+  /* Lifts the note so its head sits level with the bottom of the number. */
+  transform: translateY(-10px);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Hidden on the page, because "Old" and "New" already show. Screen readers still read it. */
+legend {
+  position: absolute;
+  opacity: 0;
+}
+
+.rhythms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rhythms label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* The whole button is clickable, so the round radio dot isn't needed. */
+.rhythms input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* The chosen rhythm has its colors swapped. */
+.rhythms label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tempo-mark input:focus-visible,
+.rhythms label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* On a phone, put the new side under the old side. */
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .arrow {
+    text-align: center;
+    transform: rotate(90deg);
+  }
+
+  .rhythms {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .rhythms label {
+    font-size: 13px;
+  }
+
+  .rhythms .notes {
+    height: 34px;
+  }
+}
