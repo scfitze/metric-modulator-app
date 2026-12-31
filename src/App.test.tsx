@@ -45,6 +45,8 @@ test('a custom rhythm converts, and shows the answer in words', () => {
   const { container } = render(<App />)
 
   fireEvent.click(rhythmButton('New rhythm', 'Custom'))
+  fireEvent.change(customBox('New rhythm', 'Number of notes'), { target: { value: '5' } })
+  fireEvent.change(customBox('New rhythm', 'Note value'), { target: { value: 'eighth' } })
 
   expect(screen.queryByText('= 216')).not.toBeNull()
   expect(container.querySelector('.summary')?.textContent).toBe(
@@ -52,13 +54,11 @@ test('a custom rhythm converts, and shows the answer in words', () => {
   )
 })
 
-test('a custom old rhythm can be filled in as dotted eighths', () => {
+test('a custom rhythm starts as dotted eighths', () => {
   render(<App />)
 
   fireEvent.click(rhythmButton('New rhythm', 'Quarter'))
   fireEvent.click(rhythmButton('Old rhythm', 'Custom'))
-  fireEvent.change(customBox('Old rhythm', 'Number of notes'), { target: { value: '1' } })
-  fireEvent.change(customBox('Old rhythm', 'Note value'), { target: { value: 'sixteenth' } })
 
   // 180 ÷ 0.75
   expect(screen.queryByText('= 240')).not.toBeNull()
