@@ -21,4 +21,16 @@ describe('convertTempo', () => {
   test('handles answers that are not whole numbers', () => {
     expect(convertTempo(100, 'sixteenth', 'triplet')).toBeCloseTo(133.33, 2)
   })
+
+  test('sixteenths at 180 match 5 in the space of 3 eighths at 216', () => {
+    expect(convertTempo(180, 'sixteenth', { notes: 5, beats: 1.5 })).toBe(216)
+  })
+
+  test('9 in the space of 2 quarters at 120 match triplets at 180', () => {
+    expect(convertTempo(120, { notes: 9, beats: 2 }, 'triplet')).toBe(180)
+  })
+
+  test('dotted eighths at 120 match quarters at 160', () => {
+    expect(convertTempo(120, { notes: 1, beats: 0.75 }, 'quarter')).toBe(160)
+  })
 })

@@ -1,4 +1,6 @@
+import { CustomRhythm } from './CustomRhythm'
 import { RhythmNotes } from './RhythmNotes'
+import type { RhythmChoice } from './rhythmChoice'
 import type { Rhythm } from './tempo'
 
 const RHYTHM_LABELS: Record<Rhythm, string> = {
@@ -10,11 +12,12 @@ const RHYTHM_LABELS: Record<Rhythm, string> = {
 
 type RhythmPickerProps = {
   label: string
-  value: Rhythm
-  onChange: (rhythm: Rhythm) => void
+  value: RhythmChoice
+  onChange: (choice: RhythmChoice) => void
 }
 
-// Four buttons, one for each rhythm. They are radio buttons, so only one can be on at a time.
+// One button for each rhythm, and Custom for any other. They are radio buttons, so only
+// one can be on at a time.
 export function RhythmPicker({ label, value, onChange }: RhythmPickerProps) {
   return (
     <fieldset>
@@ -27,15 +30,25 @@ export function RhythmPicker({ label, value, onChange }: RhythmPickerProps) {
               <input
                 type="radio"
                 name={label}
-                checked={value === rhythm}
-                onChange={() => onChange(rhythm)}
+                checked={value.picked === rhythm}
+                onChange={() => onChange({ ...value, picked: rhythm })}
               />
               <RhythmNotes rhythm={rhythm} />
               {name}
             </label>
           )
         })}
+        <label className="custom-button">
+          <input
+            type="radio"
+            name={label}
+            checked={value.picked === 'custom'}
+            onChange={() => onChange({ ...value, picked: 'custom' })}
+          />
+          Custom
+        </label>
       </div>
+      {value.picked === 'custom' && <CustomRhythm value={value} onChange={onChange} />}
     </fieldset>
   )
 }

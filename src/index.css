@@ -43,7 +43,7 @@ main {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  align-items: start;
   gap: 28px 24px;
 }
 
@@ -68,6 +68,7 @@ h2 {
 }
 
 .arrow {
+  align-self: center;
   font-size: 44px;
   line-height: 1;
 }
@@ -90,10 +91,13 @@ h2 {
 
 .tempo-hint {
   font-size: 20px;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.tempo-mark input {
-  width: 2.2em;
+.tempo-mark input,
+.custom-rhythm input,
+.custom-rhythm select {
   padding: 0;
   border: 0;
   border-bottom: 2px solid var(--ink);
@@ -101,11 +105,20 @@ h2 {
   background: none;
   color: inherit;
   font: inherit;
-  /* Hides the small up and down arrows. */
+}
+
+.tempo-mark input {
+  width: 2.2em;
+}
+
+/* Hides the small up and down arrows. */
+.tempo-mark input,
+.custom-rhythm input {
   appearance: textfield;
 }
 
-.tempo-mark input::-webkit-inner-spin-button {
+.tempo-mark input::-webkit-inner-spin-button,
+.custom-rhythm input::-webkit-inner-spin-button {
   appearance: none;
 }
 
@@ -153,6 +166,52 @@ legend {
   cursor: pointer;
 }
 
+/* Has no picture, so it is a short, full-width row under the others. */
+.rhythms .custom-button {
+  grid-column: 1 / -1;
+  padding: 8px 4px;
+}
+
+/* The fill-in sentence: 5 notes in the space of 3 eighth notes. */
+.custom-rhythm {
+  margin: 14px 0 0;
+  font-size: 19px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.custom-rhythm input {
+  width: 1.8em;
+  text-align: center;
+}
+
+/* The open list is drawn by the browser, so it needs its own background. */
+.custom-rhythm option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The whole answer in words, under both sides. */
+.summary {
+  grid-column: 1 / -1;
+  margin: 0;
+  /* Keeps its space while empty, so the page doesn't move as you type. */
+  min-height: 26px;
+  font-size: 19px;
+  line-height: 26px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.summary::first-letter {
+  text-transform: uppercase;
+}
+
+.summary .notes {
+  height: 22px;
+  vertical-align: -2px;
+}
+
 /* The whole button is clickable, so the round radio dot isn't needed. */
 .rhythms input {
   position: absolute;
@@ -167,6 +226,7 @@ legend {
 }
 
 .tempo-mark input:focus-visible,
+.custom-rhythm :focus-visible,
 .rhythms label:has(:focus-visible) {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
@@ -179,8 +239,9 @@ legend {
     gap: 16px;
   }
 
+  /* Only as wide as the arrow, so that turning it doesn't cover the buttons. */
   .arrow {
-    text-align: center;
+    justify-self: center;
     transform: rotate(90deg);
   }
 
