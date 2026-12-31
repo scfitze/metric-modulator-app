@@ -3,7 +3,7 @@
 export type Rhythm = 'quarter' | 'eighth' | 'triplet' | 'sixteenth'
 
 // `notes` notes played in the space of `beats` beats.
-type RhythmRatio = { notes: number; beats: number }
+export type RhythmRatio = { notes: number; beats: number }
 
 const RHYTHMS: Record<Rhythm, RhythmRatio> = {
   quarter: { notes: 1, beats: 1 },
@@ -12,10 +12,16 @@ const RHYTHMS: Record<Rhythm, RhythmRatio> = {
   sixteenth: { notes: 4, beats: 1 },
 }
 
+// Takes a named rhythm, or a ratio for anything else: 5 notes in the space of
+// 3 eighths is { notes: 5, beats: 1.5 }.
 // Example: convertTempo(180, 'sixteenth', 'triplet') returns 240.
-export function convertTempo(bpm: number, from: Rhythm, to: Rhythm): number {
-  const a = RHYTHMS[from]
-  const b = RHYTHMS[to]
+export function convertTempo(
+  bpm: number,
+  from: Rhythm | RhythmRatio,
+  to: Rhythm | RhythmRatio,
+): number {
+  const a = typeof from === 'string' ? RHYTHMS[from] : from
+  const b = typeof to === 'string' ? RHYTHMS[to] : to
   // Multiply first and divide once, so ratios like 4/3 don't pick up rounding error.
   return (bpm * a.notes * b.beats) / (a.beats * b.notes)
 }

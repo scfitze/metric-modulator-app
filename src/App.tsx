@@ -1,15 +1,27 @@
 import { useState } from 'react'
 import { RhythmNotes } from './RhythmNotes'
 import { RhythmPicker } from './RhythmPicker'
-import { convertTempo, type Rhythm } from './tempo'
+import { describeChoice, MAX_COUNT, toRhythm, type RhythmChoice } from './rhythmChoice'
+import { convertTempo } from './tempo'
+
+// What the Custom sentence says when it is first opened.
+const CUSTOM_START = { notes: '5', space: '3', noteValue: 'eighth' } as const
 
 function App() {
   // Kept as text so the box can be empty while typing.
   const [bpm, setBpm] = useState('180')
-  const [oldRhythm, setOldRhythm] = useState<Rhythm>('sixteenth')
-  const [newRhythm, setNewRhythm] = useState<Rhythm>('triplet')
+  const [oldRhythm, setOldRhythm] = useState<RhythmChoice>({ picked: 'sixteenth', ...CUSTOM_START })
+  const [newRhythm, setNewRhythm] = useState<RhythmChoice>({ picked: 'triplet', ...CUSTOM_START })
 
-  const newTempo = convertTempo(Number(bpm), oldRhythm, newRhythm)
+  const from = toRhythm(oldRhythm)
+  const to = toRhythm(newRhythm)
+
+  let hint = ''
+  if (!(Number(bpm) > 0)) hint = 'Enter a tempo above 0'
+  else if (!from) hint = `Old rhythm: use whole numbers from 1 to ${MAX_COUNT}`
+  else if (!to) hint = `New rhythm: use whole numbers from 1 to ${MAX_COUNT}`
+
+  const newTempo = from && to ? convertTempo(Number(bpm), from, to) : 0
   // One decimal place at most: 133.3, but 240 rather than 240.0.
   const displayTempo = Number(newTempo.toFixed(1))
 
@@ -38,15 +50,24 @@ function App() {
 
       <section>
         <h2>New</h2>
-        {Number(bpm) > 0 ? (
+        {hint ? (
+          <p className="tempo-hint">{hint}</p>
+        ) : (
           <p className="tempo-mark">
             <RhythmNotes rhythm="quarter" /> = {displayTempo}
           </p>
-        ) : (
-          <p className="tempo-hint">Enter a tempo above 0</p>
         )}
         <RhythmPicker label="New rhythm" value={newRhythm} onChange={setNewRhythm} />
       </section>
+
+      <p className="summary">
+        {!hint && (
+          <>
+            {describeChoice(oldRhythm)} at <RhythmNotes rhythm="quarter" /> = {Number(bpm)} match{' '}
+            {describeChoice(newRhythm)} at <RhythmNotes rhythm="quarter" /> = {displayTempo}
+          </>
+        )}
+      </p>
     </main>
   )
 }

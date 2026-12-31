@@ -2,13 +2,19 @@
 
 Enter a tempo, pick an old and a new rhythm, and see the tempo at which the new rhythm's notes go by at the same speed as the old one's.
 
-Rhythms: quarter notes, eighth notes, triplets and sixteenth notes.
+Rhythms: quarter notes, eighth notes, triplets and sixteenth notes, or **Custom** for anything else. Custom is a sentence to fill in, "5 notes in the space of 3 eighth notes":
+
+| Rhythm | Notes | In the space of |
+| --- | --- | --- |
+| 5 against 3 eighths | 5 | 3 eighth notes |
+| 9 over 2 beats | 9 | 2 quarter notes |
+| Dotted eighths | 1 | 3 sixteenth notes |
 
 The formula, with the beat always a quarter note:
 
     new BPM = old BPM × old notes per beat ÷ new notes per beat
 
-For example, 16th notes (4 per beat) at 180 BPM match triplets (3 per beat) at 180 × 4 ÷ 3 = 240 BPM.
+For example, 16th notes (4 per beat) at 180 BPM match triplets (3 per beat) at 180 × 4 ÷ 3 = 240 BPM. 5 notes in the space of 3 eighths is 5 notes in 1.5 beats, so 3⅓ per beat, and matches those 16th notes at 216 BPM.
 
 ## Run it
 
