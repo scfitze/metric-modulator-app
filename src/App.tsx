@@ -4,8 +4,8 @@ import { RhythmPicker } from './RhythmPicker'
 import { describeChoice, MAX_COUNT, toRhythm, type RhythmChoice } from './rhythmChoice'
 import { convertTempo } from './tempo'
 
-// What the Custom sentence says when it is first opened.
-const CUSTOM_START = { notes: '5', space: '3', noteValue: 'eighth' } as const
+// What the Custom sentence says when it is first opened: dotted eighths.
+const CUSTOM_START = { notes: '1', space: '3', noteValue: 'sixteenth' } as const
 
 function App() {
   // Kept as text so the box can be empty while typing.
