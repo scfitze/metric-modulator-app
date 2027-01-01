@@ -19,6 +19,19 @@ test('picking a rhythm updates the new tempo', () => {
   expect(screen.queryByText('= 360')).not.toBeNull()
 })
 
+test.each([
+  ['Quarter triplets', '= 480', 'quarter triplets'],
+  ['Dotted quarter', '= 1080', 'dotted quarters'],
+  ['Dotted eighth', '= 540', 'dotted eighths'],
+])('the %s button converts, and is named in the answer', (name, tempo, words) => {
+  const { container } = render(<App />)
+
+  fireEvent.click(rhythmButton('New rhythm', name))
+
+  expect(screen.queryByText(tempo)).not.toBeNull()
+  expect(container.querySelector('.summary')?.textContent).toContain(`match ${words} at`)
+})
+
 test('the two pickers are independent', () => {
   render(<App />)
 
