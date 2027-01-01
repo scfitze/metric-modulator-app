@@ -37,7 +37,7 @@ export function toRhythm(choice: RhythmChoice): Rhythm | RhythmRatio | null {
   }
 }
 
-// Examples: "sixteenths", "5 over 3 eighths".
+// Examples: "sixteenths", "dotted quarters", "5 over 3 eighths".
 export function describeChoice({ picked, notes, space, noteValue }: RhythmChoice): string {
   if (picked !== 'custom') return `${picked}s`
   const spaceNote = noteValue === 'half' ? 'half note' : noteValue

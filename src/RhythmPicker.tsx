@@ -8,6 +8,9 @@ const RHYTHM_LABELS: Record<Rhythm, string> = {
   eighth: 'Eighths',
   triplet: 'Triplets',
   sixteenth: 'Sixteenths',
+  'quarter triplet': 'Quarter triplets',
+  'dotted quarter': 'Dotted quarter',
+  'dotted eighth': 'Dotted eighth',
 }
 
 type RhythmPickerProps = {

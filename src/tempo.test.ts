@@ -31,6 +31,14 @@ describe('convertTempo', () => {
   })
 
   test('dotted eighths at 120 match quarters at 160', () => {
-    expect(convertTempo(120, { notes: 1, beats: 0.75 }, 'quarter')).toBe(160)
+    expect(convertTempo(120, 'dotted eighth', 'quarter')).toBe(160)
+  })
+
+  test('dotted quarters at 120 match quarters at 80', () => {
+    expect(convertTempo(120, 'dotted quarter', 'quarter')).toBe(80)
+  })
+
+  test('quarter triplets at 120 match quarters at 180', () => {
+    expect(convertTempo(120, 'quarter triplet', 'quarter')).toBe(180)
   })
 })
